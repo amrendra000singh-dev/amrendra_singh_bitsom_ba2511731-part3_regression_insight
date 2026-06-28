@@ -1,0 +1,62 @@
+
+--- Simple Regression Model 1: monthly_sales vs. marketing_spend ---
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:          monthly_sales   R-squared:                       0.167
+Model:                            OLS   Adj. R-squared:                  0.165
+Method:                 Least Squares   F-statistic:                     63.86
+Date:                Sun, 28 Jun 2026   Prob (F-statistic):           2.48e-14
+Time:                        02:10:36   Log-Likelihood:                -4120.3
+No. Observations:                 320   AIC:                             8245.
+Df Residuals:                     318   BIC:                             8252.
+Df Model:                           1                                         
+Covariance Type:            nonrobust                                         
+===================================================================================
+                      coef    std err          t      P>|t|      [0.025      0.975]
+-----------------------------------------------------------------------------------
+const            5.608e+05   1.59e+04     35.254      0.000    5.29e+05    5.92e+05
+marketing_spend     2.1296      0.266      7.992      0.000       1.605       2.654
+==============================================================================
+Omnibus:                        3.897   Durbin-Watson:                   0.991
+Prob(Omnibus):                  0.143   Jarque-Bera (JB):                3.930
+Skew:                          -0.243   Prob(JB):                        0.140
+Kurtosis:                       2.759   Cond. No.                     1.79e+05
+==============================================================================
+
+Notes:
+[1] Standard Errors assume that the covariance matrix of the errors is correctly specified.
+[2] The condition number is large, 1.79e+05. This might indicate that there are
+strong multicollinearity or other numerical problems.
+
+--- Simple Regression Model 2: monthly_sales vs. footfall ---
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:          monthly_sales   R-squared:                       0.736
+Model:                            OLS   Adj. R-squared:                  0.735
+Method:                 Least Squares   F-statistic:                     887.8
+Date:                Sun, 28 Jun 2026   Prob (F-statistic):           4.75e-94
+Time:                        02:10:36   Log-Likelihood:                -3936.3
+No. Observations:                 320   AIC:                             7877.
+Df Residuals:                     318   BIC:                             7884.
+Df Model:                           1                                         
+Covariance Type:            nonrobust                                         
+==============================================================================
+                 coef    std err          t      P>|t|      [0.025      0.975]
+------------------------------------------------------------------------------
+const       4.464e+05   8407.738     53.095      0.000     4.3e+05    4.63e+05
+footfall      35.6780      1.197     29.797      0.000      33.322      38.034
+==============================================================================
+Omnibus:                        0.985   Durbin-Watson:                   2.021
+Prob(Omnibus):                  0.611   Jarque-Bera (JB):                1.006
+Skew:                          -0.012   Prob(JB):                        0.605
+Kurtosis:                       2.726   Cond. No.                     1.98e+04
+==============================================================================
+
+Notes:
+[1] Standard Errors assume that the covariance matrix of the errors is correctly specified.
+[2] The condition number is large, 1.98e+04. This might indicate that there are
+strong multicollinearity or other numerical problems.
+Simple regression analysis documented in 'outputs/simple_regression_analysis.md'.
+'Simple Regressions Output' sheet added to 'analysis/regression_workbook.xlsx'.
+Screenshot for Marketing Spend regression saved to 'outputs/simple_regression_marketing_spend.png'.
+Screenshot for Footfall regression saved to 'outputs/simple_regression_footfall.png'.

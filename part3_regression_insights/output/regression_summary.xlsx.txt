@@ -1,0 +1,35 @@
+import numpy as np
+
+# Independent variables from the multiple regression model
+independent_vars_to_compare = [
+    'marketing_spend',
+    'footfall',
+    'avg_discount_pct',
+    'region_North',
+    'store_type_High Street',
+    'holiday_flag_1',
+    'staff_count',
+    'inventory_availability_pct',
+    'competitor_distance_km',
+    'customer_rating'
+]
+
+# Ensure boolean columns are treated as integers for statistics if not already
+for col in ['region_North', 'store_type_High Street', 'holiday_flag_1']:
+    if col in df_dummies.columns and df_dummies[col].dtype == bool:
+        df_dummies[col] = df_dummies[col].astype(int)
+    if col in extreme_positive_residuals.columns and extreme_positive_residuals[col].dtype == bool:
+        extreme_positive_residuals[col] = extreme_positive_residuals[col].astype(int)
+    if col in extreme_negative_residuals.columns and extreme_negative_residuals[col].dtype == bool:
+        extreme_negative_residuals[col] = extreme_negative_residuals[col].astype(int)
+
+print("\n--- Descriptive Statistics for Independent Variables ---")
+
+print("\nOverall Dataset (Mean and Std Dev):")
+display(df_dummies[independent_vars_to_compare].agg(['mean', 'std']).T)
+
+print("\nExtreme Positive Residuals (Mean and Std Dev):")
+display(extreme_positive_residuals[independent_vars_to_compare].agg(['mean', 'std']).T)
+
+print("\nExtreme Negative Residuals (Mean and Std Dev):")
+display(extreme_negative_residuals[independent_vars_to_compare].agg(['mean', 'std']).T)

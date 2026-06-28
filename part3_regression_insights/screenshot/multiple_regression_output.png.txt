@@ -1,0 +1,63 @@
+final_model_equations_content += """
+## Simple Regression Models
+
+### Model 1: Monthly Sales vs. Marketing Spend
+Regression Equation: Monthly Sales = {model1.params['const']:.2f} + {model1.params['marketing_spend']:.2f} * Marketing Spend
+- **R-squared**: {model1.rsquared:.4f}
+- **Coefficient (Marketing Spend)**: {model1.params['marketing_spend']:.2f}. For every unit increase in marketing spend, monthly sales are expected to increase by approximately {model1.params['marketing_spend']:.2f} units. This is a statistically significant relationship (p-value: {model1.pvalues['marketing_spend']:.3f}).
+
+### Model 2: Monthly Sales vs. Footfall
+Regression Equation: Monthly Sales = {model2.params['const']:.2f} + {model2.params['footfall']:.2f} * Footfall
+- **R-squared**: {model2.rsquared:.4f}
+- **Coefficient (Footfall)**: {model2.params['footfall']:.2f}. For every unit increase in footfall, monthly sales are expected to increase by approximately {model2.params['footfall']:.2f} units. This is a statistically significant relationship (p-value: {model2.pvalues['footfall']:.3f}).
+
+"""
+
+final_model_equations_content += f"""
+## Multiple Regression Model
+
+### Model Equation
+Monthly Sales = {multi_model.params['const']:.2f} \
+"""
+
+for var in independent_vars:
+    final_model_equations_content += f"    + {multi_model.params[var]:.2f} * {var} \
+"
+final_model_equations_content = final_model_equations_content.rstrip(' \\n') + "\n\n"
+
+final_model_equations_content += f"- **R-squared**: {multi_model.rsquared:.4f}\n"
+final_model_equations_content += f"- **Adjusted R-squared**: {multi_model.rsquared_adj:.4f}\n\n"
+
+final_model_equations_content += "### Interpretation of Coefficients\n"
+final_model_equations_content += "- **Intercept**: The estimated monthly sales when all independent variables are zero. This might not have a practical business interpretation if zero values for predictors are unrealistic.\n"
+for var in independent_vars:
+    p_value = multi_model.pvalues[var]
+    if p_value < 0.05:
+        significance = 'statistically significant'
+    else:
+        significance = 'not statistically significant'
+    final_model_equations_content += f"- **{var}**: A one-unit increase in {var} is associated with an average change of {multi_model.params[var]:.2f} in monthly sales, holding all other variables constant. This variable is {significance} (p-value: {multi_model.pvalues[var]:.3f}).\n"
+
+
+final_model_equations_content += """
+## Selected Final Model and Justification
+
+Based on the analysis, the **Multiple Regression Model** is selected as the final model for predicting monthly sales.
+
+### Reasons for Selection:
+1.  **Higher Explanatory Power**: The multiple regression model has a significantly higher R-squared value ({multi_model.rsquared:.4f}) and Adjusted R-squared value ({multi_model.rsquared_adj:.4f}) compared to the simple regression models (e.g., Marketing Spend R-squared: {model1.rsquared:.4f}, Footfall R-squared: {model2.rsquared:.4f}). This indicates that it explains a much larger proportion of the variance in monthly sales.
+2.  **Comprehensive Insight**: By including multiple independent variables, the model provides a more holistic understanding of the factors influencing monthly sales. It accounts for the combined effect of marketing spend, footfall, average discount percentage, and store characteristics (region, type, holiday presence).
+3.  **Identifies Key Drivers**: The model effectively identifies several statistically significant drivers of sales (e.g., `marketing_spend`, `footfall`, `avg_discount_pct`). These insights are more actionable than those from single-variable models.
+4.  **Business Relevance**: The ability to simultaneously consider various operational and market factors makes this model more relevant for business decision-making, allowing for more nuanced strategies.
+
+### Limitations of the Selected Model (from summary notes):
+-   The model summary indicated a large condition number ({multi_model.diagn.condno:.2e}), which might suggest potential multicollinearity among the independent variables. While this doesn't invalidate the model for prediction, it can make individual coefficient interpretations less stable. Further investigation into multicollinearity (e.g., VIF analysis) could be beneficial.
+-   Not all included variables (`region_North`, `store_type_High Street`, `holiday_flag_1`) were found to be statistically significant, suggesting they might not be strong predictors within this specific model context or with these reference categories.
+
+This final model provides a robust framework for understanding and predicting monthly sales, highlighting the most influential factors for strategic planning.
+"""
+
+with open(model_equations_file, 'w') as f:
+    f.write(final_model_equations_content)
+
+

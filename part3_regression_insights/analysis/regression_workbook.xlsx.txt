@@ -1,0 +1,209 @@
+ 
+  
+    
+
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+
+
+  
+    
+      
+      store_id
+      month
+      region
+      store_type
+      marketing_spend
+      footfall
+      avg_discount_pct
+      staff_count
+      inventory_availability_pct
+      competitor_distance_km
+      holiday_flag
+      customer_rating
+      monthly_sales
+      monthly_profit
+    
+  
+  
+    
+      0
+      STR-1001
+      2025-01-01
+      East
+      Residential
+      70389.11
+      8302
+      0.042
+      17
+      75.0
+      5.28
+      1
+      3.1
+      658832.62
+      84349.93
+    
+    
+      1
+      STR-1001
+      2025-02-01
+      East
+      Residential
+      43827.89
+      8487
+      0.168
+      23
+      84.4
+      4.31
+      0
+      2.8
+      634436.00
+      106130.54
+    
+    
+      2
+      STR-1001
+      2025-03-01
+      East
+      Residential
+      59921.75
+      9113
+      0.133
+      20
+      88.0
+      12.00
+      0
+      3.2
+      678722.06
+      101883.86
+    
+    
+      3
+      STR-1001
+      2025-04-01
+      East
+      Residential
+      56856.63
+      9431
+      0.142
+      23
+      86.9
+      4.97
+      0
+      3.4
+      658920.30
+      97910.37
+    
+    
+      4
+      STR-1002
+      2025-01-01
+      East
+      High Street
+      48412.64
+      9545
+      0.231
+      21
+      97.6
+      6.94
+      1
+      4.2
+      741341.44
+      119208.17
+    
+  
+
+
+    
+
+  
+    
+
+  
+    
+  
+    
+
+  
+    .colab-df-container {
+      display:flex;
+      gap: 12px;
+    }
+
+    .colab-df-convert {
+      background-color: #E8F0FE;
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      display: none;
+      fill: #1967D2;
+      height: 32px;
+      padding: 0 0 0 0;
+      width: 32px;
+    }
+
+    .colab-df-convert:hover {
+      background-color: #E2EBFA;
+      box-shadow: 0px 1px 2px rgba(60, 64, 67, 0.3), 0px 1px 3px 1px rgba(60, 64, 67, 0.15);
+      fill: #174EA6;
+    }
+
+    .colab-df-buttons div {
+      margin-bottom: 4px;
+    }
+
+    [theme=dark] .colab-df-convert {
+      background-color: #3B4455;
+      fill: #D2E3FC;
+    }
+
+    [theme=dark] .colab-df-convert:hover {
+      background-color: #434B5C;
+      box-shadow: 0px 1px 3px 1px rgba(0, 0, 0, 0.15);
+      filter: drop-shadow(0px 1px 2px rgba(0, 0, 0, 0.3));
+      fill: #FFFFFF;
+    }
+  
+
+    
+      const buttonEl =
+        document.querySelector('#df-cd93e304-6f71-486f-aba0-59305a21f38e button.colab-df-convert');
+      buttonEl.style.display =
+        google.colab.kernel.accessAllowed ? 'block' : 'none';
+
+      async function convertToInteractive(key) {
+        const element = document.querySelector('#df-cd93e304-6f71-486f-aba0-59305a21f38e');
+        const dataTable =
+          await google.colab.kernel.invokeFunction('convertToInteractive',
+                                                    [key], {});
+        if (!dataTable) return;
+
+        const docLinkHtml = 'Like what you see? Visit the ' +
+          '<a target="_blank" href=https://colab.research.google.com/notebooks/data_table.ipynb>data table notebook</a>'
+          + ' to learn more about interactive tables.';
+        element.innerHTML = '';
+        dataTable['output_type'] = 'display_data';
+        await google.colab.output.renderOutput(dataTable, element);
+        const docLink = document.createElement('div');
+        docLink.innerHTML = docLinkHtml;
+        element.appendChild(docLink);
+     store_id	month	region	store_type	marketing_spend	footfall	avg_discount_pct	staff_count	inventory_availability_pct	competitor_distance_km	holiday_flag	customer_rating	monthly_sales	monthly_profit
+0	STR-1001	2025-01-01	East	Residential	70389.11	8302	0.042	17	75.0	5.28	1	3.1	658832.62	84349.93
+1	STR-1001	2025-02-01	East	Residential	43827.89	8487	0.168	23	84.4	4.31	0	2.8	634436.00	106130.54
+2	STR-1001	2025-03-01	East	Residential	59921.75	9113	0.133	20	88.0	12.00	0	3.2	678722.06	101883.86
+3	STR-1001	2025-04-01	East	Residential	56856.63	9431	0.142	23	86.9	4.97	0	3.4	658920.30	97910.37
+4	STR-1002	2025-01-01	East	High Street	48412.64	9545	0.23
+    
+  
+
+
+    
